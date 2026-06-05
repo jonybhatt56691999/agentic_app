@@ -1,0 +1,26 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/src:/app
+    command: uvicorn main:app --host 0.0.0 --port 8000 --reload
+    develop:
+      watch:
+        - path: backend/requirements.txt
+          action: rebuild
+        - path: backend/Dockerfile
+          action: rebuild
+        # - action: restart
+        #   path: backend/src/
+        # - action: sync
+        #   path: backend/src/
+        #   target: /app
+    env_file:
+      - ./backend/.env
+
+        
+    
